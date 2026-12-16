@@ -12,7 +12,7 @@ const verifyToken = require('./middleware/verifyToken');
 
 const app = express();
 const port = process.env.PORT || 6060;
-const proxyAgent = new HttpsProxyAgent(process.env.FIXIE_URL);
+const proxyAgent = process.env.FIXIE_URL ? new HttpsProxyAgent(process.env.FIXIE_URL) : undefined;
 
 const allowedOrigins = [
     "http://localhost:4200",

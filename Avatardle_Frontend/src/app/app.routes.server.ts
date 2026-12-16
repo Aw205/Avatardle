@@ -26,6 +26,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender
   },
   {
+    path: 'players',
+    renderMode: RenderMode.Prerender
+  },
+  {
     path: 'profile',
     renderMode: RenderMode.Prerender
   },

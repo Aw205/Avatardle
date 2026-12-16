@@ -419,5 +419,31 @@
         "S04E12 Day of the Colossus": "Dia do Colosso",
         "S04E13 The Last Stand": "O Confronto Final",
         "Avatar Aang: The Last Airbender": "Avatar Aang: The Last Airbender"
+    },
+    "players": {
+        "title": "Jogadores",
+        "searchLabel": "Buscar jogadores",
+        "searchPlaceholder": "Buscar por nome de usuário…",
+        "searchHint": "Digite pelo menos 2 caracteres do início do nome de usuário.",
+        "clearSearch": "Limpar busca",
+        "views": "Visualizações de jogadores",
+        "following": "Seguindo",
+        "findPlayers": "Encontrar jogadores",
+        "results": "Jogadores",
+        "loading": "Buscando jogadores…",
+        "loadError": "Não foi possível carregar os jogadores.",
+        "retry": "Tentar novamente",
+        "signIn": "Entrar",
+        "emptyFollowing": "Você ainda não segue ninguém.",
+        "noResults": "Nenhum jogador encontrado",
+        "pagination": "Páginas de jogadores",
+        "previous": "Anterior",
+        "next": "Próxima",
+        "page": "Página {{number}}",
+        "follow": "Seguir",
+        "followPlayer": "Seguir {{name}}",
+        "unfollowPlayer": "Deixar de seguir {{name}}",
+        "pleaseWait": "Aguarde…",
+        "followError": "Não foi possível atualizar o acompanhamento. Tente novamente."
     }
 }

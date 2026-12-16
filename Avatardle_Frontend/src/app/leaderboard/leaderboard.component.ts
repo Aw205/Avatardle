@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, inject, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, PLATFORM_ID, signal, WritableSignal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HyphenatePipe } from '../pipes/hyphenate.pipe';
 import { BlitzLeaderboardRecord, LeaderboardRecord } from '../services/leaderboard.service';
@@ -20,6 +21,7 @@ import { DataService } from '../services/data.service';
 export class LeaderboardComponent {
 
   ds = inject(DataService);
+  private readonly platformId = inject(PLATFORM_ID);
   leaderboardService = inject(LeaderboardService)
   ls = inject(LocalStorageService);
   title = inject(Title);
@@ -37,8 +39,11 @@ export class LeaderboardComponent {
 
   ngOnInit() {
 
-    this.loadDailyLeaderboard(this.selectedDailyMode());
-    this.loadBlitzLeaderboard(this.selectedBlitzMode());
+    // Live scores load in the browser, independently of static page rendering.
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadDailyLeaderboard(this.selectedDailyMode());
+      this.loadBlitzLeaderboard(this.selectedBlitzMode());
+    }
 
     this.title.setTitle("Leaderboard | Avatardle");
     this.meta.updateTag({

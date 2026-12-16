@@ -47,10 +47,8 @@ export class CompleteProfileComponent {
 
     if (this.signUpForm.valid) {
       this.auth.discordSignup(this.signUpForm.value.username, this.discordId()).subscribe({
-        next: (data) => {
+        next: () => {
           this.snackBar.open("Account created", undefined, { panelClass: "snack-bar", duration: 4000 });
-          this.auth.isLoggedIn.set(true);
-          this.auth.user = this.signUpForm.value.username;
         },
         error: (err: HttpErrorResponse) => {
           if (err.status == 409) {

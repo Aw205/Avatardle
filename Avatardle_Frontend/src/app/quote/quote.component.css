@@ -130,7 +130,15 @@
 
 }
 
-/* Keep the original inline glyph metrics; the transparent button adds no spacing. */
+/* Anchor the tooltip to the visible mark instead of the full height of the Georgia glyph box. */
+.quote-mark.quote-hints-mark {
+    display: inline-block;
+    height: 0.5em;
+    line-height: 1;
+    vertical-align: 0.37em;
+    pointer-events: auto;
+}
+
 .quote-hints-trigger {
     position: absolute;
     top: 0;
@@ -151,7 +159,7 @@
     pointer-events: auto;
 }
 
-.quote-hints-mark:has(.quote-hints-trigger:hover),
+.quote-hints-mark:hover,
 .quote-hints-mark:has(.quote-hints-trigger[aria-expanded="true"]) {
     color: #91d4be;
     filter: drop-shadow(0 0 5px rgba(120, 192, 168, 0.3));
@@ -164,11 +172,11 @@
 
 .hint-notice {
     position: absolute;
-    top: 0.2em;
+    top: 0.08em;
     right: -0.08em;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .hint-dot {

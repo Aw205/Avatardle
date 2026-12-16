@@ -94,7 +94,7 @@ router.post("/login", async (req, res) => {
         }
 
         issueAuthCookie(res, user);
-        return res.json({ username: username });
+        return res.json({ username: user.username, user_id: user.user_id });
     } catch (err) {
         console.error(err.message);
         return res.status(500).json({ error: err.message });
@@ -202,7 +202,7 @@ router.post('/discord/signup', async (req, res) => {
         await client.query('COMMIT');
 
         issueAuthCookie(res, user);
-        return res.json({ username: username });
+        return res.json({ username: user.username, user_id: user.user_id });
 
     } catch (e) {
         await client.query('ROLLBACK');

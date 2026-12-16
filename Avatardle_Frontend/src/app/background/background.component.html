@@ -31,6 +31,8 @@
             Particles</button>
         <button mat-menu-item routerLink="/leaderboard"><span class="material-symbols-outlined">trophy</span>
             Leaderboard</button>
+        <button mat-menu-item routerLink="/players"><span class="material-symbols-outlined">people</span>
+            {{'players.title' | translate}}</button>
         <button mat-menu-item (click)="openDialog('notes')"><span class="material-symbols-outlined">article</span>
             Notes</button>
         <button mat-menu-item [matMenuTriggerFor]="submenu"><span class="material-symbols-outlined">translate</span>
@@ -46,6 +48,7 @@
 </mat-menu>
 <mat-menu #accountMenu="matMenu">
     <button mat-menu-item routerLink="/profile">{{'viewProfile' | translate}}</button>
+    <button mat-menu-item routerLink="/players">{{'players.following' | translate}}</button>
     <button mat-menu-item (click)="auth.logout()">{{'logOut' | translate}}</button>
 </mat-menu>
 
@@ -64,6 +67,8 @@
     <button class="material-symbols-outlined sidebar-button" (click)="openDialog('comment')">comment</button>
     <button class="material-symbols-outlined sidebar-button" (click)="openDialog('particle-setting')">grain</button>
     <button class="material-symbols-outlined sidebar-button" routerLink="/leaderboard">trophy</button>
+    <button class="material-symbols-outlined sidebar-button" routerLink="/players"
+        [attr.aria-label]="'players.title' | translate" [title]="'players.title' | translate">people</button>
     <button class="material-symbols-outlined sidebar-button" (click)="openDialog('notes')" matBadge="1"
         matBadgeSize="small" [matBadgeHidden]="!notesNotif()">article</button>
     <button class="material-symbols-outlined sidebar-button" [matMenuTriggerFor]="submenu">translate</button>

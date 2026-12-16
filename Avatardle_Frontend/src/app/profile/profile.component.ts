@@ -5,11 +5,13 @@ import { HyphenatePipe } from '../pipes/hyphenate.pipe';
 import { ProfileEditData, ProfileEditDialogComponent } from '../profile-edit-dialog/profile-edit-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '../services/auth.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { catchError, combineLatest, EMPTY, merge, switchMap, tap } from 'rxjs';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { catchError, combineLatest, EMPTY, switchMap, tap } from 'rxjs';
+import { FollowButtonComponent } from '../follow-button/follow-button.component';
+import { PlayersService } from '../services/players.service';
 
 interface ScrollPortrait {
   revealId: number;
@@ -22,7 +24,7 @@ interface ScrollPortrait {
 
 @Component({
   selector: 'app-profile',
-  imports: [HyphenatePipe, TranslatePipe, MatTooltipModule],
+  imports: [HyphenatePipe, TranslatePipe, MatTooltipModule, RouterLink, FollowButtonComponent],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css', './profile-library.css', './profile-reveal.css', '../shared/character-headshots.css']
 })
@@ -35,6 +37,8 @@ export class ProfileComponent {
   env = environment;
   ds: DataService = inject(DataService);
   as: AuthService = inject(AuthService);
+  readonly players = inject(PlayersService);
+  private readonly loggedIn$ = toObservable(this.as.isLoggedIn);
   dialog: MatDialog = inject(MatDialog);
   private inscriptions = new Map<string, string>();
 
@@ -63,40 +67,45 @@ export class ProfileComponent {
   readonly artworkUnavailable = signal(false);
 
   username = signal<string | null>('');
-  isSelf = signal<boolean>(true);
+  private readonly profileUserId = signal<number | string | null>(null);
+  readonly isSelf = computed(() => {
+    const userId = this.profileUserId();
+    return userId !== null && this.as.ownsProfile(userId);
+  });
+  readonly profileLoaded = signal(false);
 
   constructor(private route: ActivatedRoute) { }
 
   ngOnInit() {
-    combineLatest([this.route.paramMap, this.ds.characterInscriptions$]).pipe(
+    combineLatest([this.route.paramMap, this.ds.characterInscriptions$, this.loggedIn$]).pipe(
       switchMap(([params, inscriptions]) => {
         this.inscriptions = new Map(Object.entries(inscriptions).map(([name, entry]) => [name.toLowerCase(), entry.inscription]));
         const username = params.get('username');
         this.resetProfile(username);
 
-        const profile$ = (username === null ? this.as.getMe() : this.ds.getUserProfile(username)).pipe(
+        return (username === null ? this.as.getMe() : this.ds.getUserProfile(username)).pipe(
           tap(data => {
             if (username === null) this.username.set(data.username ?? this.as.user);
             this.element.set(data.element.toLowerCase());
             this.favoriteChars.set(data.favorite_characters);
             this.favoriteShip.set(data.favorite_ship);
             this.message.set(data.bio);
+            this.profileUserId.set(data.user_id);
+            this.profileLoaded.set(true);
           }),
+          // Decide which discovery data to load after resolving the profile's ID.
+          switchMap(() => username === null || this.isSelf()
+            ? this.ds.getDiscoveredCharacters().pipe(tap(data => {
+                const ids = data.map(character => character.character_id);
+                this.discoveredCharacters.set(ids);
+                this.discoveredCharactersCount.set(ids.length);
+                if (ids.length) this.selectCharacter(ids[0]);
+              }))
+            : this.ds.getDiscoveredCharactersCount(username).pipe(tap(data => {
+                this.discoveredCharactersCount.set(Number(data.count));
+              }))),
           catchError(() => EMPTY)
         );
-        const discoveries$ = username === null
-          ? this.ds.getDiscoveredCharacters().pipe(tap(data => {
-              const ids = data.map(character => character.character_id);
-              this.discoveredCharacters.set(ids);
-              this.discoveredCharactersCount.set(ids.length);
-              if (ids.length) this.selectCharacter(ids[0]);
-            }), catchError(() => EMPTY))
-          : this.ds.getDiscoveredCharactersCount(username).pipe(tap(data => {
-              this.discoveredCharactersCount.set(Number(data.count));
-            }), catchError(() => EMPTY));
-
-        // Changing routes cancels both requests before they can update another profile.
-        return merge(profile$, discoveries$);
       }),
       takeUntilDestroyed(this.destroyRef)
     ).subscribe();
@@ -104,7 +113,8 @@ export class ProfileComponent {
 
   private resetProfile(username: string | null) {
     this.username.set(username);
-    this.isSelf.set(username === null);
+    this.profileUserId.set(null);
+    this.profileLoaded.set(false);
     this.element.set('');
     this.favoriteChars.set([]);
     this.favoriteShip.set([]);

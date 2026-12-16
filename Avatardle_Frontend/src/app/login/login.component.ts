@@ -35,9 +35,7 @@ export class LoginComponent {
     if (this.loginForm.valid) {
 
       this.auth.login(this.loginForm.value.username, this.loginForm.value.password).subscribe({
-        next: (res) => {
-          this.auth.user = this.loginForm.value.username;
-          this.auth.isLoggedIn.set(true);
+        next: () => {
           this.dialogRef.close();
         },
         error: (res) => {

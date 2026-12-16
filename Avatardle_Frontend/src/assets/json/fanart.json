@@ -101,6 +101,19 @@
         ]
     },
     {
+        "character": "Agam",
+        "images": [
+            {
+                "pathName": "agam_paladinmain.webp",
+                "artist": {
+                    "name": "paladinmain",
+                    "link": "https://www.tumblr.com/paladinmain/832980144315580416/agam-sevenhavens-the-woman-that-you-are"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
         "character": "Amon",
         "images": [
             {
@@ -489,6 +502,32 @@
         ]
     },
     {
+        "character": "Daemin",
+        "images": [
+            {
+                "pathName": "daemin_shonnjuu.webp",
+                "artist": {
+                    "name": "shonnjuu",
+                    "link": "https://www.instagram.com/p/DepHcqfk5eF/?img_index=1"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
+        "character": "Datu",
+        "images": [
+            {
+                "pathName": "datu_blirbe.webp",
+                "artist": {
+                    "name": "blirbie",
+                    "link": "https://www.instagram.com/p/DfLpyffMpG4/"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
         "character": "Desna",
         "images": [
             {
@@ -850,6 +889,19 @@
         ]
     },
     {
+        "character": "Jae",
+        "images": [
+            {
+                "pathName": "jae_arei_14.webp",
+                "artist": {
+                    "name": "arei_14",
+                    "link": "https://www.instagram.com/p/DfPRO4mFnpb/?img_index=1"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
         "character": "Jee",
         "images": [
             {
@@ -1143,6 +1195,19 @@
         ]
     },
     {
+        "character": "Karthik",
+        "images": [
+            {
+                "pathName": "karthik_jigget.webp",
+                "artist": {
+                    "name": "jigget",
+                    "link": "https://www.tumblr.com/jigget/833068338635735040/got-new-acrylic-markers-and-had-to-draw-the-human"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
         "character": "Katara",
         "images": [
             {
@@ -1222,6 +1287,19 @@
                 "artist": {
                     "name": "letayl3",
                     "link": "https://www.redbubble.com/i/sticker/Katara-and-Penguin-by-letayl3/57070400.EJUG5"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
+        "character": "Kayoko",
+        "images": [
+            {
+                "pathName": "kayoko_amberluvsbugs.webp",
+                "artist": {
+                    "name": "amberluvsbugs",
+                    "link": "https://x.com/JenniferSunBell/status/2121409006103331062/photo/1"
                 },
                 "epithet": ""
             }
@@ -1774,6 +1852,19 @@
         ]
     },
     {
+        "character": "Nisha",
+        "images": [
+            {
+                "pathName": "nisha_artofKelseyWooley.webp",
+                "artist": {
+                    "name": "artofKelseyWooley",
+                    "link": "https://artofkelseywooley.tumblr.com/post/832754197702295552/i-need-a-happy-nisha-in-season-two-my-girl-did"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
         "character": "Opal",
         "images": [
             {
@@ -1868,6 +1959,19 @@
                 "artist": {
                     "name": "bobangeba",
                     "link": "https://www.deviantart.com/bobangeba/art/Young-Pakku-72219871"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
+        "character": "Pavi",
+        "images": [
+            {
+                "pathName": "pavi_caramoccii.webp",
+                "artist": {
+                    "name": "caramoccii",
+                    "link": "https://www.instagram.com/p/DeX2WEFj4Hn/"
                 },
                 "epithet": ""
             }
@@ -2563,6 +2667,19 @@
         ]
     },
     {
+        "character": "Uki",
+        "images": [
+            {
+                "pathName": "uki_mollies_no1_bitch.webp",
+                "artist": {
+                    "name": "mollies-no1-bitch",
+                    "link": "https://www.tumblr.com/mollies-no1-bitch/833640173849985024/i-am-very-very-jolly"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
         "character": "Ursa",
         "images": [
             {
@@ -2892,6 +3009,19 @@
                 "artist": {
                     "name": "Dalenino-art",
                     "link": "https://www.deviantart.com/dalenino-art/art/Zhu-Li-Fan-Art-928994029"
+                },
+                "epithet": ""
+            }
+        ]
+    },
+    {
+        "character": "Zi",
+        "images": [
+            {
+                "pathName": "zi_marceline2174.webp",
+                "artist": {
+                    "name": "marceline2174",
+                    "link": "https://www.instagram.com/p/DfH-lplzhMD/"
                 },
                 "epithet": ""
             }

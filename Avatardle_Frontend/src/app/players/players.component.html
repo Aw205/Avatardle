@@ -1,0 +1,68 @@
+<main class="players-panel" [attr.aria-label]="'players.title' | translate">
+    <div class="search-field">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        <input id="player-search" type="search" maxlength="64" autocomplete="off" spellcheck="false"
+            [value]="query()" (input)="search($event)" [placeholder]="'players.searchPlaceholder' | translate"
+            [attr.aria-label]="'players.searchLabel' | translate" aria-controls="player-results">
+        @if (query()) {
+            <button type="button" class="clear-search" (click)="selectView('following')"
+                [attr.aria-label]="'players.clearSearch' | translate">×</button>
+        }
+    </div>
+
+    <nav class="view-switcher" [attr.aria-label]="'players.views' | translate">
+        <button type="button" [class.selected]="view() === 'following'" [attr.aria-pressed]="view() === 'following'"
+            (click)="selectView('following')">
+            {{'players.following' | translate}}
+        </button>
+        <button type="button" [class.selected]="view() === 'search'" [attr.aria-pressed]="view() === 'search'"
+            (click)="selectView('search')">{{'players.findPlayers' | translate}}</button>
+    </nav>
+
+    <section id="player-results" [attr.aria-busy]="loading()" [attr.aria-label]="'players.results' | translate">
+        @if (loading()) {
+            <p class="state-message" role="status">{{'players.loading' | translate}}</p>
+        } @else if (error()) {
+            <div class="empty-state" role="alert">
+                <p>{{'players.loadError' | translate}}</p>
+                <button type="button" class="text-button" (click)="reload()">{{'players.retry' | translate}}</button>
+            </div>
+        } @else if (view() === 'following' && !auth.isLoggedIn()) {
+            <div class="empty-state">
+                <button type="button" class="text-button" (click)="signIn()">{{'players.signIn' | translate}}</button>
+            </div>
+        } @else if (shownPlayers().length) {
+            <ul class="player-list">
+                @for (player of shownPlayers(); track player.username) {
+                    <li class="player-row">
+                        <a class="player-profile" [routerLink]="auth.isLoggedIn() && auth.user === player.username ? ['/profile'] : ['/users', player.username]">
+                            <span class="element-token" aria-hidden="true">
+                                @if (elementImage(player.element); as image) {
+                                    <img [src]="image" alt="">
+                                } @else {
+                                    <span class="material-symbols-outlined">person</span>
+                                }
+                            </span>
+                            <span class="player-details">
+                                <span class="player-name">{{player.username}}</span>
+                                @if (player.bio) { <span class="player-bio">{{player.bio}}</span> }
+                            </span>
+                        </a>
+                        <app-follow-button [username]="player.username" />
+                    </li>
+                }
+            </ul>
+        } @else if (view() === 'following' || searchTerm().length >= 2) {
+            <p class="state-message" role="status">{{(view() === 'following' ? 'players.emptyFollowing' : 'players.noResults') | translate}}</p>
+        } @else if (searchTerm().length === 1) {
+            <p class="state-message" role="status">{{'players.searchHint' | translate}}</p>
+        }
+    </section>
+    @if (!loading() && !error() && (offset() > 0 || hasMore())) {
+        <nav class="pagination" [attr.aria-label]="'players.pagination' | translate">
+            <button type="button" (click)="changePage(-1)" [disabled]="offset() === 0">{{'players.previous' | translate}}</button>
+            <span>{{'players.page' | translate: {number: offset() / 30 + 1} }}</span>
+            <button type="button" (click)="changePage(1)" [disabled]="!hasMore()">{{'players.next' | translate}}</button>
+        </nav>
+    }
+</main>

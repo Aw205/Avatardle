@@ -419,5 +419,31 @@
         "S04E12 Day of the Colossus": "Day of the Colossus",
         "S04E13 The Last Stand": "The Last Stand",
         "Avatar Aang: The Last Airbender": "Avatar Aang: The Last Airbender"
+    },
+    "players": {
+        "title": "Players",
+        "searchLabel": "Search players",
+        "searchPlaceholder": "Search by username…",
+        "searchHint": "Enter at least 2 characters from the start of a username.",
+        "clearSearch": "Clear search",
+        "views": "Player views",
+        "following": "Following",
+        "findPlayers": "Find players",
+        "results": "Players",
+        "loading": "Finding players…",
+        "loadError": "Couldn’t load players.",
+        "retry": "Try again",
+        "signIn": "Sign in",
+        "emptyFollowing": "You aren’t following anyone yet.",
+        "noResults": "No players found",
+        "pagination": "Player result pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {{number}}",
+        "follow": "Follow",
+        "followPlayer": "Follow {{name}}",
+        "unfollowPlayer": "Unfollow {{name}}",
+        "pleaseWait": "Please wait…",
+        "followError": "Couldn’t update following. Please try again."
     }
 }

@@ -26,10 +26,11 @@
 @if(quote()!=''){
 <section class="quote-container daily-quote" [attr.aria-label]="'quote.prompt' | translate">
     <blockquote>
-        <p class="quote-text"><span class="quote-mark quote-hints-mark">&ldquo;<button class="quote-hints-trigger" type="button"
+        @let hintsLabel = ('quote.hints' | translate) + ' · ' + ('quoteHints.availableCount' | translate: {count: availableHintCount, total: hints.length});
+        <p class="quote-text"><span class="quote-mark quote-hints-mark" [matTooltip]="hintsLabel"
+            matTooltipPosition="below">&ldquo;<button class="quote-hints-trigger" type="button"
                 [matMenuTriggerFor]="quoteHintMenu"
-                [matTooltip]="('quote.hints' | translate) + ' · ' + ('quoteHints.availableCount' | translate: {count: availableHintCount, total: hints.length})"
-                [attr.aria-label]="('quote.hints' | translate) + ' · ' + ('quoteHints.availableCount' | translate: {count: availableHintCount, total: hints.length})">
+                [attr.aria-label]="hintsLabel">
                 @if(availableHintCount > 0){
                 @for(version of [hintUnlockVersion()]; track version){
                 <span class="hint-notice" aria-hidden="true">

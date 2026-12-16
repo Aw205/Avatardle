@@ -114,6 +114,12 @@
     gap: 1rem;
 }
 
+.profile-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; flex-shrink: 0; }
+.following-link { color: #d2bf91; font: 0.85rem / 1.5 Georgia; }
+.following-link:hover { text-decoration: underline; }
+.following-link:focus-visible { outline: 2px solid var(--profile-bronze); outline-offset: 3px; }
+.profile-actions .edit-profile { margin-top: 0; }
+
 .profile-quote {
     color: var(--profile-muted);
     font: italic 0.95rem / 1.65 Georgia;
@@ -511,6 +517,8 @@
     .edit-profile {
         margin: 0 0 0 auto;
     }
+
+    .profile-actions { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
