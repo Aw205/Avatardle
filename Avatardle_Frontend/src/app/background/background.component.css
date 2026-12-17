@@ -43,6 +43,273 @@
     pointer-events: none;
 }
 
+.page-lights {
+    display: none;
+    position: absolute;
+    inset: 0 0 auto;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+:host-context(.christmas-theme) .page-lights {
+    display: flex;
+}
+
+.page-light-swag {
+    --swag-span: 1.06;
+    --swag-depth: 23px;
+    --end-bulb: var(--christmas-red);
+    --center-bulb: var(--christmas-green);
+    --cable-width: 2px;
+    --cable-outline: polygon(
+        0 0, 12% 37%, 21% 58%, 30% 74%, 40% 84%, 49% 88%, 59% 85%, 68% 77%,
+        77% 62%, 86% 42%, 93% 23%, 100% 0,
+        100% var(--cable-width), 93% calc(23% + var(--cable-width)), 86% calc(42% + var(--cable-width)),
+        77% calc(62% + var(--cable-width)), 68% calc(77% + var(--cable-width)),
+        59% calc(85% + var(--cable-width)), 49% calc(88% + var(--cable-width)),
+        40% calc(84% + var(--cable-width)), 30% calc(74% + var(--cable-width)),
+        21% calc(58% + var(--cable-width)), 12% calc(37% + var(--cable-width)), 0 var(--cable-width)
+    );
+    position: relative;
+    isolation: isolate;
+    flex: var(--swag-span) 1 0px;
+    height: var(--swag-depth);
+}
+
+.page-light-swag:nth-child(2) {
+    --swag-span: 0.94;
+    --swag-depth: 19px;
+}
+
+.page-light-swag:nth-child(3) {
+    --swag-span: 1.1;
+    --swag-depth: 24px;
+}
+
+.page-light-swag:nth-child(4) {
+    --swag-span: 0.9;
+    --swag-depth: 21px;
+}
+
+.page-light-swag:nth-child(even) {
+    --end-bulb: var(--christmas-green);
+    --center-bulb: var(--christmas-red);
+}
+
+.page-light-cable,
+.page-light-wire {
+    position: absolute;
+    inset: 0;
+}
+
+.page-light-cable {
+    z-index: -1;
+    filter: drop-shadow(0 0.75px #232c22);
+}
+
+.page-light-wire {
+    clip-path: var(--cable-outline);
+    /* A diagonal highlight follows the twist in the insulated wire. */
+    background: repeating-linear-gradient(125deg,
+        #394637 0,
+        #495641 1.2px,
+        #798668 2.4px,
+        #59664e 3.3px,
+        #394637 4.8px
+    );
+}
+
+.page-light-clip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(5px, 0.65vw, 7px);
+    height: 4.5px;
+    border-radius: 0 0 1.5px 1.5px;
+    background:
+        radial-gradient(circle at 50% 36%, #79816c 0.5px, transparent 0.9px),
+        linear-gradient(#32392d, #4b5543);
+    box-shadow: inset 0 -0.75px rgb(23 29 21 / 55%), 0 1px 1px rgb(23 29 21 / 45%);
+    transform: translateX(-50%);
+}
+
+.page-light-swag:first-child > .page-light-clip,
+.page-light-clip--end {
+    transform: none;
+}
+
+.page-light-clip--end {
+    right: 0;
+    left: auto;
+}
+
+.page-light-trigger {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--christmas-gold);
+    transform: translate(-50%, -4px);
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.page-light-trigger:focus-visible {
+    outline: 1px solid #eec07a;
+    outline-offset: -2px;
+}
+
+.page-light-bulb {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: clamp(6px, 0.7vw, 8px);
+    height: clamp(9px, 1.05vw, 12px);
+    border-radius: 37% 37% 55% 55% / 27% 27% 72% 72%;
+    background:
+        radial-gradient(ellipse, rgb(255 245 215 / 65%) 12%, rgb(255 245 215 / 24%) 48%, transparent 74%)
+            22% 22% / 40% 58% no-repeat,
+        radial-gradient(ellipse at 50% 40%, color-mix(in srgb, currentColor 82%, #fff5d7),
+            currentColor 56%, color-mix(in srgb, currentColor 52%, #673b2d) 100%);
+    box-shadow:
+        inset -0.75px -0.75px 1px rgb(54 32 23 / 25%),
+        0 0 8px color-mix(in srgb, currentColor 65%, transparent);
+    transform: translateX(-50%) rotate(var(--tilt));
+    transform-origin: top center;
+    pointer-events: none;
+}
+
+.page-light-bulb::before {
+    content: "";
+    position: absolute;
+    inset: -2.75px 4% auto;
+    height: 4px;
+    /* Narrow cable entry, molded body, and a lip around the glass. */
+    clip-path: polygon(
+        33% 0, 67% 0, 72% 26%, 88% 38%, 88% 70%, 98% 77%, 96% 100%,
+        4% 100%, 2% 77%, 12% 70%, 12% 38%, 28% 26%
+    );
+    background:
+        linear-gradient(transparent 65%, rgb(25 31 22 / 50%) 65% 78%, transparent 78%),
+        linear-gradient(90deg, #292f25, #545e48 42%, #30372b 84%);
+}
+
+.page-light-sparks {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    box-shadow: -8px -3px #f2cb82, 7px -5px #ffdfa4, 9px 5px #e9a366, -5px 8px #ffdfa4;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Each socket's vertical position follows the cable at its horizontal position. */
+.page-light-swag > :nth-child(1) {
+    --x: 11%;
+    --y: 34%;
+    --tilt: 14deg;
+    color: var(--end-bulb);
+}
+
+.page-light-swag > :nth-child(2) {
+    --x: 32%;
+    --y: 76%;
+    --tilt: 7deg;
+}
+
+.page-light-swag > :nth-child(3) {
+    --x: 48%;
+    --y: 87.5%;
+    --tilt: -3deg;
+    color: var(--center-bulb);
+}
+
+.page-light-swag > :nth-child(4) {
+    --x: 69%;
+    --y: 75.5%;
+    --tilt: -6deg;
+}
+
+.page-light-swag > :nth-child(5) {
+    --x: 88%;
+    --y: 36.5%;
+    --tilt: -14deg;
+    color: var(--end-bulb);
+}
+
+.page-light-swag:nth-child(even) > :nth-child(1) {
+    --x: 14%;
+    --y: 42%;
+}
+
+.page-light-swag:nth-child(even) > :nth-child(2) {
+    --x: 28%;
+    --y: 70.5%;
+}
+
+.page-light-swag:nth-child(even) > :nth-child(3) {
+    --x: 51%;
+    --y: 87.5%;
+}
+
+.page-light-swag:nth-child(even) > :nth-child(4) {
+    --x: 66%;
+    --y: 79%;
+}
+
+.page-light-swag:nth-child(even) > :nth-child(5) {
+    --x: 84%;
+    --y: 46.5%;
+}
+
+/* Leave room for the account button at the edge. */
+.page-light-swag:last-child > .page-light-trigger:nth-child(5) {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-light-swag:nth-child(odd) > :nth-child(2) > .page-light-bulb,
+    .page-light-swag:nth-child(even) > :nth-child(4) > .page-light-bulb {
+        animation: avatardle-bulb-twinkle 12s ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+
+    .page-light-swag:nth-child(2) { --twinkle-delay: -3s; }
+    .page-light-swag:nth-child(3) { --twinkle-delay: -6s; }
+    .page-light-swag:nth-child(4) { --twinkle-delay: -9s; }
+}
+
+@media (max-width: 950px) {
+    .page-light-swag:nth-child(2) {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-light-swag:nth-child(3) {
+        display: none;
+    }
+
+    .page-light-swag {
+        height: calc(var(--swag-depth) * 0.75);
+    }
+}
+
+@media (max-width: 360px) {
+    :host-context(.christmas-theme) .account-button-container {
+        top: 2.25rem;
+    }
+}
+
 .title-divider {
     position: relative;
     width: 5rem;
@@ -173,13 +440,18 @@ ngx-particles {
 }
 
 #iroh-figure {
-
     position: fixed;
     width: 15vw;
+    aspect-ratio: 850 / 940;
     bottom: 0;
     left: 0;
+    background: url('../../assets/images/iroh_paisho.webp') left bottom / contain no-repeat;
     pointer-events: none;
     user-select: none;
+}
+
+:host-context(.christmas-theme) #iroh-figure {
+    background-image: url('../../assets/images/iroh_paisho_christmas.webp');
 }
 
 #cabbage-404 {
@@ -215,5 +487,11 @@ ngx-particles {
     #about-button {
         left: 1rem;
         top: 1rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
+    :host-context(.christmas-theme) #iroh-figure {
+        display: block;
     }
 }

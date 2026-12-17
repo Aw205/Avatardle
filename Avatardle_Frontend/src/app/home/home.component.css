@@ -73,6 +73,24 @@ nav > a:nth-child(2)::before {
     margin-left: 4px;
 }
 
+:host-context(.christmas-theme) nav > a:not(:last-child)::before,
+:host-context(.christmas-theme) .groove-marker {
+    color: var(--christmas-red);
+    background: currentColor;
+    border-color: rgb(255 244 221 / 30%);
+    box-shadow: 0 0 5px currentColor;
+}
+
+:host-context(.christmas-theme) nav > a:nth-child(2)::before,
+:host-context(.christmas-theme) .groove-marker--right {
+    color: var(--christmas-gold);
+}
+
+:host-context(.christmas-theme) .groove-marker--left,
+:host-context(.christmas-theme) nav > a:nth-child(3)::before {
+    color: var(--christmas-green);
+}
+
 /* Fixed, irregular placements add variety while staying on the outer board lines. */
 .groove-marker--left {
     margin-left: -12px;

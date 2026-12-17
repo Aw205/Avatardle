@@ -1,3 +1,9 @@
+:host(.christmas-theme) {
+    --christmas-red: #e77563;
+    --christmas-green: #9dbf79;
+    --christmas-gold: #eec07a;
+}
+
 .app-content {
     flex: 1;
 }

@@ -1,6 +1,16 @@
 @use '@angular/material' as mat;
 @use './app/shared/panel-borders.css';
 
+@keyframes avatardle-bulb-twinkle {
+    0%, 24%, 66%, 100% {
+        filter: none;
+    }
+
+    44% {
+        filter: brightness(1.15) drop-shadow(0 0 3px color-mix(in srgb, currentColor 40%, transparent));
+    }
+}
+
 @font-face {
     font-family: 'avatar';
     src: url(assets/fonts/Avatar_Airbender.woff2) format('woff2'),

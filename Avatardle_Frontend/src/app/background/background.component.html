@@ -10,6 +10,28 @@
 }
 
 
+<div class="page-lights" role="group" aria-label="Christmas lights. Use the arrow keys to move between bulbs."
+    (keydown)="moveLightFocus($event)">
+    @for (swag of [1, 2, 3, 4]; track swag; let firstSwag = $first) {
+        <span class="page-light-swag">
+            @for (light of [1, 2, 3, 4, 5]; track light) {
+                <button type="button" class="page-light-trigger" aria-label="Wiggle Christmas light"
+                    [tabIndex]="firstSwag && $first ? 0 : -1" (click)="nudgeLight(bulb, sparks, wire)">
+                    <span #bulb class="page-light-bulb" aria-hidden="true"></span>
+                    <span #sparks class="page-light-sparks" aria-hidden="true"></span>
+                </button>
+            }
+            <span class="page-light-cable" aria-hidden="true">
+                <span #wire class="page-light-wire"></span>
+            </span>
+            <span class="page-light-clip" aria-hidden="true"></span>
+            @if ($last) {
+                <span class="page-light-clip page-light-clip--end" aria-hidden="true"></span>
+            }
+        </span>
+    }
+</div>
+
 <div class="title-container">
     <a class="title-wordmark" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page">
         <span class="title-brush" aria-hidden="true"></span>
@@ -84,5 +106,5 @@
     left: 15rem; background-color: rgb(20,20,20);">my...pages!</p>
 }
 @else{
-<img id="iroh-figure" src="images/iroh_paisho.webp" alt="">
+<span id="iroh-figure" aria-hidden="true"></span>
 }
